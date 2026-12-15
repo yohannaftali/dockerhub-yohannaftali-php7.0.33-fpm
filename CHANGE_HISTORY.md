@@ -2,6 +2,9 @@
 
 Newest first. One dated entry per notable change.
 
+## [2026-12-15] — ci: keepalive for the weekly rebuild
+- New `.github/workflows/keepalive.yml` (monthly and manual) re-enables `docker-publish.yml` and itself through the GitHub API, so GitHub's 60-day inactivity rule does not silently stop the weekly rebuild (the last commit here was 2026-10-26, so it would have stopped around 2026-12-25).
+
 ## [2026-10-26] — feat: switch base to Debian + Ondřej Surý PHP packages
 - `Dockerfile`: `FROM debian:${DEBIAN_RELEASE}-slim` (default `trixie`) with `php${PHP_VERSION}-*` (default `7.0`) from `https://packages.sury.org/php/` instead of `php:7.0.33-fpm-alpine`. Reason: the official 7.0 image and its Alpine 3.7 base get no fixes. Sury's `php7.0` (7.0.33-93, built 2026-10-22) carries backported fixes and the weekly rebuild picks them up. amd64 and arm64 are both published by Sury.
 - Matches the official runtime contract: `CMD ["php-fpm"]` (symlink), foreground, port 9000, logs to stderr, `WORKDIR /var/www/html`, `STOPSIGNAL SIGQUIT`.
